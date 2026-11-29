@@ -1,0 +1,6 @@
+{
+  "status": "uninitialized",
+  "pulledAt": "2026-11-28T06:51:11.303Z",
+  "error": "El backend \"github\" requiere ejecutar \"testform init\".",
+  "state": null
+}
