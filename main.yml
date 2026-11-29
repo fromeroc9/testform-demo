@@ -13,7 +13,7 @@ provider:
     repository: "testform-demo"
     project_id: "1"
 
-resource:you
+resource:
   global:
     fields:
       Status:

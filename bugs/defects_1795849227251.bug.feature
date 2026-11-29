@@ -3,6 +3,7 @@ Feature: Nuevo Defecto
 
   Background:
     * set run = testruns/SauceDemo-20260612_120001_ah4sw0.run.feature
+    * field project = Magento
     * field Status = Done
     * field assignees = fromeroc9
 
