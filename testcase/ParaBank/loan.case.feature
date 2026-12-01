@@ -1,8 +1,8 @@
 @testcase
-Feature: Solicitud de Préstamos (ParaBank)
+Feature: Solicitud de Préstamos
   Como cliente del banco
-  Quiero solicitar un préstamo
-  Para obtener liquidez o financiamiento
+    Quiero solicitar un préstamo
+    Para obtener liquidez o financiamiento
 
   Background:
     * field project = ParaBank
@@ -28,3 +28,4 @@ Feature: Solicitud de Préstamos (ParaBank)
     Then el sistema procesa la solicitud
     And muestra el estado de la solicitud como "Denied"
     And el sistema informa de insuficiencia de fondos
+

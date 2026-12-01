@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Added a sample exploratory bug with reproduction steps, run association, trace, status, and project fields.
 - Added the default Testform environment and local state seed, plus the Studio remote-state snapshot.
+- Added `README.md` with an end-to-end demo workflow for Testform CLI, local Studio, and the GitHub state backend.
 
 ### Changed
 
