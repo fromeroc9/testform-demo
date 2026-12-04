@@ -32,7 +32,7 @@ jobs:
 
       - name: Execute Speculative Drift Plan
         id: plan
-        run: testform plan -target=bug -lock=false -refresh=false -detailed-exitcode
+        run: testform plan -target=bug -lock=false -refresh=false
 
       - name: Audit Remote State Synchronization
         if: ${{ !cancelled() && (steps.plan.outcome == 'success' || steps.plan.outcome == 'failure') }}
