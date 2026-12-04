@@ -101,11 +101,29 @@ La versión alojada en Vercel sirve como demostración de la interfaz. Una sesi�
 6. Confirma el cambio en el repositorio de estado remoto.
 7. Importa resultados o genera reportes desde Studio.
 
+## CI por tipo de recurso
+
+El workflow [`pr.yml`](.github/workflows/pr.yml) publica el resultado de `testform validate` como comentario en el PR y actualiza su comentario en ejecuciones posteriores. Los errores siguen haciendo fallar el check. Requiere permiso `pull-requests: write`; en PR de forks, el resultado queda en los logs porque el token nativo no permite comentar.
+
+Cada pull request hacia `main` o `release/*` ejecuta cuatro controles independientes:
+
+| Workflow | Recurso |
+| :--- | :--- |
+| [`ci-testcase.yml`](.github/workflows/ci-testcase.yml) | `testcase` |
+| [`ci-testrun.yml`](.github/workflows/ci-testrun.yml) | `testrun` |
+| [`ci-testplan.yml`](.github/workflows/ci-testplan.yml) | `testplan` |
+| [`ci-bug.yml`](.github/workflows/ci-bug.yml) | `bug` |
+
+Cada control limita `plan` y `diff --remote` mediante `-target`. El plan acepta cambios pendientes y solo falla ante errores de planificación. La auditoría remota usa `-detailed-exitcode` para bloquear ante drift o errores de comprobación, y se ejecuta incluso si falla el plan. El plan usa `-refresh=false` para no actualizar el estado compartido desde estos jobs paralelos.
+
+Los cuatro workflows requieren el secret `TESTFORM_TOKEN` con acceso al backend y al provider, y Testform 1.1.5 con soporte para `diff -detailed-exitcode`. Un plan con cambios pendientes no bloquea por sí solo el PR.
+
 ## Estructura
 
 ```text
 testform-demo/
 ├── main.yml
+├── .github/workflows/
 ├── testcase/
 ├── testruns/
 ├── testplans/

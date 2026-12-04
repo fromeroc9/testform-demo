@@ -1,0 +1,35 @@
+name: Testform - Reporte SauceDemo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Instalar Testform
+        run: npm install -g @fromeroc9/testform@1.1.4
+
+      - name: Generar reporte
+        run: |
+          testform report testrun-summary \
+            --from-files \
+            --target="@tp-5" \
+            --format=md \
+            --out=reporte-saucedemo.md
+
+      - name: Publicar reporte
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-saucedemo
+          path: reporte-saucedemo.md
