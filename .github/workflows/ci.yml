@@ -1,0 +1,28 @@
+name: Testform Driff State
+on:
+  pull_request:
+    branches: [ main, release/* ]
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v7
+
+      - name: Install Testform Engine
+        run: npm i -g @fromeroc9/testform
+
+      - name: Initialize Backend
+        run: testform init
+
+      - name: Execute Speculative Drift Plan
+        run: testform plan
+
+      - name: Audit Remote State Synchronization
+        run: testform diff --remote

@@ -1,0 +1,26 @@
+name: Testform - Plan Validate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v7
+
+      - name: Intall Testform Engine
+        run: npm install -g @fromeroc9/testform
+
+      - name: Validate specifications
+        run: testform validate
