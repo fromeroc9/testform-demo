@@ -103,6 +103,8 @@ La versión alojada en Vercel sirve como demostración de la interfaz. Una sesi�
 
 ## CI por tipo de recurso
 
+El workflow [`pr.yml`](.github/workflows/pr.yml) publica el resultado de `testform validate` como comentario en el PR y actualiza su comentario en ejecuciones posteriores. Los errores siguen haciendo fallar el check. Requiere permiso `pull-requests: write`; en PR de forks, el resultado queda en los logs porque el token nativo no permite comentar.
+
 Cada pull request hacia `main` o `release/*` ejecuta cuatro controles independientes:
 
 | Workflow | Recurso |
