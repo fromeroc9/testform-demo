@@ -101,25 +101,12 @@ La versión alojada en Vercel sirve como demostración de la interfaz. Una sesi�
 6. Confirma el cambio en el repositorio de estado remoto.
 7. Importa resultados o genera reportes desde Studio.
 
-## Biblioteca de workflows
-
-Los ejemplos en [`examples/workflows/`](examples/workflows/) son plantillas de GitHub Actions y no se ejecutan automáticamente. Usan Node.js 22.23.4 y Testform 1.1.4; actualiza las versiones explícitamente al adaptar una plantilla.
-
-| Plantilla | Uso | Secretos y efectos |
-| :--- | :--- | :--- |
-| [`validate-pr.yml`](examples/workflows/validate-pr.yml) | Valida las especificaciones en cada pull request con `testform validate`. | No requiere secretos de Testform ni modifica el estado remoto. |
-| [`report-saucedemo.yml`](examples/workflows/report-saucedemo.yml) | Genera manualmente un resumen Markdown del plan SauceDemo (`@tp-5`) y lo sube como artefacto. | No requiere secretos de Testform ni modifica el estado remoto. Lee los archivos locales con `--from-files`. |
-
-Para activar una plantilla, copia su archivo a `.github/workflows/` y súbelo al repositorio. La validación se ejecutará en los pull requests; el reporte se inicia desde **Actions > Testform - Reporte SauceDemo > Run workflow** y se descarga desde los artefactos de la ejecución.
-
-El reporte utiliza datos simulados a partir de los archivos `.feature`, no del estado remoto consolidado. En la versión 1.1.4, el resumen simulado puede mostrar cero resultados aprobados o fallidos incluso cuando las corridas contienen esos estados; no lo uses como informe oficial de ejecución. Para otros proyectos, cambia el target `@tp-5` por el identificador de su plan.
-
 ## Estructura
 
 ```text
 testform-demo/
 ├── main.yml
-├── examples/workflows/
+├── .github/workflows/
 ├── testcase/
 ├── testruns/
 ├── testplans/
