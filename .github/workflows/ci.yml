@@ -1,4 +1,4 @@
-name: Testform Driff State
+name: Testform - Driff State
 on:
   pull_request:
     branches: [ main, release/* ]
