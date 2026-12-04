@@ -1,4 +1,4 @@
-name: Testform - Drift State
+name: Testform - Bug Drift
 on:
   pull_request:
     branches: [ main, release/* ]
@@ -18,7 +18,7 @@ jobs:
           node-version: '22.23.4'
 
       - name: Install Testform Engine
-        run: npm install -g @fromeroc9/testform@1.1.4
+        run: npm install -g @fromeroc9/testform@1.1.5
 
       - name: Check test specifications exist
         run: |
@@ -31,7 +31,9 @@ jobs:
         run: testform init -lock=false
 
       - name: Execute Speculative Drift Plan
-        run: testform plan -lock=false
+        id: plan
+        run: testform plan -target=bug -lock=false -refresh=false -detailed-exitcode
 
       - name: Audit Remote State Synchronization
-        run: testform diff --remote --verbose
+        if: ${{ !cancelled() && (steps.plan.outcome == 'success' || steps.plan.outcome == 'failure') }}
+        run: testform diff -target=bug --remote --verbose -detailed-exitcode

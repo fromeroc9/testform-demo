@@ -101,6 +101,21 @@ La versión alojada en Vercel sirve como demostración de la interfaz. Una sesi�
 6. Confirma el cambio en el repositorio de estado remoto.
 7. Importa resultados o genera reportes desde Studio.
 
+## CI por tipo de recurso
+
+Cada pull request hacia `main` o `release/*` ejecuta cuatro controles independientes:
+
+| Workflow | Recurso |
+| :--- | :--- |
+| [`ci-testcase.yml`](.github/workflows/ci-testcase.yml) | `testcase` |
+| [`ci-testrun.yml`](.github/workflows/ci-testrun.yml) | `testrun` |
+| [`ci-testplan.yml`](.github/workflows/ci-testplan.yml) | `testplan` |
+| [`ci-bug.yml`](.github/workflows/ci-bug.yml) | `bug` |
+
+Cada control limita `plan` y `diff --remote` mediante `-target`, y bloquea ante cambios pendientes o drift remoto usando `-detailed-exitcode`. La auditoría remota se ejecuta incluso si falla el plan. El plan usa `-refresh=false` para no actualizar el estado compartido desde estos jobs paralelos.
+
+Los cuatro workflows requieren el secret `TESTFORM_TOKEN` con acceso al backend y al provider, y la publicación de Testform 1.1.5 con soporte para `diff -detailed-exitcode`. Los cambios intencionales de pruebas también bloquean hasta que coincidan con el estado guardado.
+
 ## Estructura
 
 ```text
