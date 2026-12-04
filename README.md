@@ -114,8 +114,6 @@ Para activar una plantilla, copia su archivo a `.github/workflows/` y súbelo al
 
 El reporte utiliza datos simulados a partir de los archivos `.feature`, no del estado remoto consolidado. En la versión 1.1.4, el resumen simulado puede mostrar cero resultados aprobados o fallidos incluso cuando las corridas contienen esos estados; no lo uses como informe oficial de ejecución. Para otros proyectos, cambia el target `@tp-5` por el identificador de su plan.
 
-La validación completa de este demo actualmente detecta dos escenarios de defectos de Magento sin el campo obligatorio `project`, por lo que el workflow fallará hasta que se corrijan esas especificaciones.
-
 ## Estructura
 
 ```text

@@ -1,0 +1,37 @@
+name: Testform - Drift State
+on:
+  pull_request:
+    branches: [ main, release/* ]
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Install Testform Engine
+        run: npm install -g @fromeroc9/testform@1.1.4
+
+      - name: Check test specifications exist
+        run: |
+          if [ -z "$(git ls-files '*.feature')" ]; then
+            echo "::error::No .feature files found in the PR merge result."
+            exit 1
+          fi
+
+      - name: Initialize Backend
+        run: testform init -lock=false
+
+      - name: Execute Speculative Drift Plan
+        run: testform plan -lock=false
+
+      - name: Audit Remote State Synchronization
+        run: testform diff --remote --verbose

@@ -2,6 +2,7 @@
 Feature: Defectos encontrados en Magento
 
   Background:
+    * field project = Magento
     * set run = testcycle/Magento-20260612_120000_6be4l9.run.feature
 
   Rule: Magento/catalog.case.feature
